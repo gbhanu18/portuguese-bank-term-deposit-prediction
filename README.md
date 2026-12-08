@@ -1,4 +1,4 @@
-# Portuguese Bank Term Deposit Prediction (PRCP-1000)
+# Portuguese Bank Term Deposit Prediction 
 
 Predicts which bank customers are likely to subscribe to a term deposit after a direct phone-marketing call, and gives the marketing team practical suggestions for improving the campaign.
 
