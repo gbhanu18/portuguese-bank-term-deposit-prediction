@@ -1,11 +1,10 @@
 # 🏦 Portuguese Bank – Term Deposit Prediction
 
-## 📌 Project Overview
 
-This project uses Machine Learning to predict whether a customer will subscribe to a term deposit based on customer information, previous campaign interactions, and economic indicators.
+Predicts which bank customers are likely to subscribe to a term deposit after a direct phone-marketing call, and gives the marketing team practical suggestions for improving the campaign.
 
-The goal is to help banks identify potential customers and improve telemarketing campaign effectiveness.
-
+**Live app:** https://bank-term-deposit-predict.streamlit.app/
+---
 ## 🎯 Problem Statement
 
 Bank marketing campaigns involve contacting customers to promote term deposits. However, not every customer is interested in subscribing.
@@ -162,5 +161,3 @@ Interested in Data Science, Data Analytics, Machine Learning, and building real-
 - LinkedIn: https://linkedin.com/in/gbhanu18
 
 ---
-
-⭐ If you find this project useful, feel free to star the repository!
