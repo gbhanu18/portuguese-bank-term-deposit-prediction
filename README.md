@@ -167,8 +167,7 @@ http://localhost:8501
 
 ![Application Screenshot](images/app-screenshot.png)
 
-
-## 📊 Exploratory Data Analysis
+## 📈 EDA Results
 
 ![EDA Screenshot](images/eda-screenshot.png)
 
