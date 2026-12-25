@@ -163,3 +163,14 @@ The application will open in your browser. If it does not open automatically, vi
 ```text
 http://localhost:8501
 ```
+## 🖥️ Application Preview
+
+![Application Screenshot](images/app-screenshot.png)
+
+## 📊 Exploratory Data Analysis
+
+![EDA Screenshot](images/eda-screenshot.png)
+
+## 🤖 Model Evaluation
+
+![Model Evaluation](images/model-evaluation.png)
