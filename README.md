@@ -1,134 +1,96 @@
-# Portuguese Bank Term Deposit Prediction 
+# 🏦 Portuguese Bank – Term Deposit Prediction
 
-Predicts which bank customers are likely to subscribe to a term deposit after a direct phone-marketing call, and gives the marketing team practical suggestions for improving the campaign.
+## 📌 Project Overview
 
-**Live app:** https://bank-term-deposit-predict.streamlit.app/
+This project uses Machine Learning to predict whether a customer will subscribe to a term deposit based on customer information, previous campaign interactions, and economic indicators.
 
----
+The goal is to help banks identify potential customers and improve telemarketing campaign effectiveness.
 
 ## 🎯 Problem Statement
 
-Banks use phone marketing campaigns to promote term deposits.
-However, contacting every customer is time-consuming and costly.
+Bank marketing campaigns involve contacting customers to promote term deposits. However, not every customer is interested in subscribing.
 
-The objective of this project is to:
-- Analyze customer and campaign data.
-- Identify factors influencing customer subscriptions.
-- Build a machine learning classification model.
-- Help banks identify customers who are more likely to subscribe.
+This project develops a classification model to predict customer subscription behaviour and support better marketing decisions.
 
-## 📊 Dataset Description
+## 📂 Dataset Description
 
-- File used: `bank-additional-full.csv` (UCI Bank Marketing data)
-- 41,188 phone calls, 20 input features and one target (`y`: subscribed yes/no)
-- Features cover customer details (age, job, marital status, education, loans), call details (contact type, month, day, number of contacts), previous campaign history and economic indicators (employment variation rate, consumer price index, consumer confidence, Euribor 3-month rate, number of employees)
-- Only about 11% of customers subscribe, so the data is imbalanced
 - Dataset: Portuguese Bank Marketing Dataset
-- Records analyzed: 41,000+
-- Problem Type: Binary Classification
-- Target Variable: Subscription to a term deposit (Yes/No)
+- Task: Binary Classification
+- Target Variable: `y`
+- Target Classes:
+  - `yes` – Customer subscribed to a term deposit.
+  - `no` – Customer did not subscribe.
 
-The dataset contains customer, contact, campaign and previous marketing information
-
-
-## 3. Approach
-
-| Stage | What was done |
-|---|---|
-| Data cleaning | Removed 12 duplicate rows, checked "unknown" values, treated `pdays = 999` as "never contacted" and added a `previously_contacted` flag |
-| Splitting | Stratified 80/20 train/test split done **before** any analysis, so the test set stays untouched |
-| Analysis (Task 1) | Distributions, outliers, subscription rate for every categorical feature, chi-square tests, correlation heatmap, mutual information |
-| Leakage control | `duration` (call length) was **excluded**, because it is only known after the call ends |
-| Preprocessing | Imputation, log transform, scaling and one-hot encoding all run inside a scikit-learn `Pipeline`, so nothing leaks from validation data |
-| Models (Task 2) | Baseline, Logistic Regression, Decision Tree, KNN, Random Forest, Histogram Gradient Boosting, XGBoost |
-| Selection | Repeated stratified 5-fold cross-validation with **PR-AUC** as the main metric (better than accuracy on imbalanced data), then tuning of the top 3 models |
-| Final model | Random Forest, probability-calibrated (isotonic), with a decision threshold of 0.24 chosen on out-of-fold predictions |
+The dataset contains customer demographics, campaign details, previous contact information, and economic indicators.
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Programming |
-| Pandas | Data manipulation |
-| NumPy | Numerical operations |
-| SciPy | Statistical analysis |
-| Scikit-learn | Machine Learning |
-| XGBoost | Model development |
-| Streamlit | Web application |
-| Matplotlib / Seaborn | Data visualization |
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Random Forest
+- Streamlit
+- Joblib
+- Jupyter Notebook
 
-## 🧹 Data Cleaning and Preprocessing
+## ⚙️ Project Workflow
 
-The following preprocessing activities were performed:
+1. Data Loading and Understanding
+2. Data Cleaning and Preprocessing
+3. Exploratory Data Analysis (EDA)
+4. Feature Engineering
+5. Handling Class Imbalance
+6. Model Training and Comparison
+7. Hyperparameter Tuning
+8. Model Evaluation
+9. Streamlit Application Development
+10. Model Deployment
 
-- Checked and handled duplicate records.
-- Identified unknown values.
-- Examined and handled outliers.
-- Prepared customer and campaign features.
-- Prepared data for machine learning.
+## 📊 Exploratory Data Analysis
 
-## 📈 Exploratory Data Analysis (EDA)
+EDA was performed to understand customer characteristics, campaign performance, subscription patterns, and relationships between features.
 
-Analyzed customer and campaign characteristics to understand subscription patterns.
+![EDA Results](images/eda-screenshot.png)
 
-Key findings:
+## 🤖 Model Development and Evaluation
 
-- Overall subscription conversion rate: 11%.
-- Mobile contact conversion: 14.7%.
-- Landline contact conversion: 5.4%.
-- Previous campaign success: 66%.
-- New contacts: 8.8%.
+Several classification approaches were explored, and Random Forest was selected as the final model.
 
-Statistical analysis using Chi-square tests helped identify important conversion drivers.
+### Test Performance
 
-## 🤖 Model Building
+The following results were obtained using the selected probability threshold of 0.24.
 
-A Random Forest classification model was developed to predict customer term deposit subscriptions.
-
-Model development included:
-
-- Feature preparation.
-- Training and testing.
-- Model evaluation.
-- Excluding call duration to prevent data leakage.
-
-## 📊 Model Evaluation
-
-| Metric | Result |
+| Metric | Score |
 |---|---:|
-| Model | Random Forest |
-| ROC-AUC | 0.82 |
-| Top 10% customer capture | 47% |
-| Lift | 4.7x |
+| ROC-AUC | 0.8169 |
+| PR-AUC | 0.4954 |
+| Accuracy | 87.82% |
+| Precision | 46.88% |
+| Recall | 60.78% |
+| F1-score | 52.93% |
 
-The model helped identify a smaller group of customers with a higher likelihood of subscribing.
+![Model Evaluation](images/model-evaluation.png)
 
-## ✅ Results and Conclusion
+**Note:** Accuracy alone is not sufficient for this imbalanced classification problem. Precision and recall are also important for evaluating potential customer subscriptions.
 
-The project demonstrated how machine learning can support bank marketing campaigns.
+## 🖥️ Application Preview
 
-Key outcomes:
+### 1. Application Homepage
 
-- Analyzed 41,000+ marketing records.
-- Identified customer conversion patterns.
-- Achieved 0.82 ROC-AUC.
-- Captured 47% of subscribers within the top 10% customer segment.
+![Application Homepage](images/app-screenshot.png1.png)
 
-This approach can help banks prioritize potential customers and improve campaign efficiency.
+### 2. Customer Prediction Result
 
-## 4. Results (held-out test set, used once)
+![Customer Prediction Result](images/app-screenshot.png2.png)
 
-| Metric | Value |
-|---|---|
-| ROC-AUC | 0.817 |
-| PR-AUC | 0.495 (a random model scores about 0.11) |
-| Recall | 0.61 |
-| Precision | 0.47 |
-| F1 | 0.53 |
+## 🚀 Live Demo
 
-- The top 10% of customers ranked by the model contain **47% of all subscribers** (about 4.7 times better than calling at random).
-- Cross-validation and test scores are close, so the result is a believable estimate.
-- Bootstrap 95% confidence intervals are reported in the notebook.
+Try the deployed application:
+
+**[Open Bank Term Deposit Prediction App](https://bank-term-deposit-predict.streamlit.app/)**
 
 ## 💻 How to Run the Project
 
@@ -158,28 +120,47 @@ streamlit run app.py
 
 ### 5. Open the application
 
-The application will open in your browser. If it does not open automatically, visit:
+Visit:
 
 ```text
 http://localhost:8501
 ```
-## 🖥️ Application Preview
 
-![Application Screenshot1](images/app-screenshot1.png)
-![Application Screenshot2](images/app-screenshot2.png)
+## 📁 Project Structure
 
-## 📈 EDA Results
-
-![EDA Screenshot](images/eda-screenshot.png)
-
-## 🤖 Model Evaluation
-
-![Model Evaluation](images/model-evaluation.png)
+```text
+portuguese-bank-term-deposit-prediction/
+│
+├── images/
+│   ├── app-screenshot.png1.png
+│   ├── app-screenshot.png2.png
+│   ├── eda-screenshot.png
+│   └── model-evaluation.png
+│
+├── PRCP-1000-ProtugeseBank.ipynb
+├── app.py
+├── bank_term_deposit_model.joblib
+├── requirements.txt
+└── README.md
+```
 
 ## 🔗 Project Links
 
-- Live Application: https://bank-term-deposit-predict.streamlit.app/
-- GitHub Repository: https://github.com/gbhanu18/portuguese-bank-term-deposit-prediction
+- **GitHub Repository:** https://github.com/gbhanu18/portuguese-bank-term-deposit-prediction
+- **Live Streamlit Application:** https://bank-term-deposit-predict.streamlit.app/
+- **GitHub Profile:** https://github.com/gbhanu18
+
+## 👨‍💻 Author
+
+**Bhanu Prakash**
+
+B.Tech – Computer Science and Engineering (Artificial Intelligence and Machine Learning), 2026.
+
+Interested in Data Science, Data Analytics, Machine Learning, and building real-world applications.
+
+- GitHub: https://github.com/gbhanu18
+- LinkedIn: https://linkedin.com/in/gbhanu18
 
 ---
 
+⭐ If you find this project useful, feel free to star the repository!
