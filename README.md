@@ -165,8 +165,8 @@ http://localhost:8501
 ```
 ## 🖥️ Application Preview
 
-![Application Screenshot](images/app-screenshot1.png)
-![Application Screenshot](images/app-screenshot2.png)
+![Application Screenshot1](images/app-screenshot1.png)
+![Application Screenshot2](images/app-screenshot2.png)
 
 ## 📈 EDA Results
 
