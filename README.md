@@ -167,6 +167,7 @@ http://localhost:8501
 
 ![Application Screenshot](images/app-screenshot.png)
 
+
 ## 📊 Exploratory Data Analysis
 
 ![EDA Screenshot](images/eda-screenshot.png)
@@ -174,3 +175,11 @@ http://localhost:8501
 ## 🤖 Model Evaluation
 
 ![Model Evaluation](images/model-evaluation.png)
+
+## 🔗 Project Links
+
+- Live Application: https://bank-term-deposit-predict.streamlit.app/
+- GitHub Repository: https://github.com/gbhanu18/portuguese-bank-term-deposit-prediction
+
+---
+
