@@ -6,24 +6,30 @@ Predicts which bank customers are likely to subscribe to a term deposit after a 
 
 ---
 
-## 1. Problem statement
+## 🎯 Problem Statement
 
-A Portuguese bank ran direct phone-call marketing campaigns (May 2008 to November 2010) to promote term deposits. The project covers three tasks:
+Banks use phone marketing campaigns to promote term deposits.
+However, contacting every customer is time-consuming and costly.
 
-1. Prepare a complete data analysis report on the data.
-2. Build a predictive model that tells the marketing team which customers will buy the product.
-3. Give suggestions to the marketing team so more customers buy the product.
+The objective of this project is to:
+- Analyze customer and campaign data.
+- Identify factors influencing customer subscriptions.
+- Build a machine learning classification model.
+- Help banks identify customers who are more likely to subscribe.
 
-It also includes a model comparison report and a report on the challenges faced.
-
-## 2. Dataset
+## 📊 Dataset Description
 
 - File used: `bank-additional-full.csv` (UCI Bank Marketing data)
 - 41,188 phone calls, 20 input features and one target (`y`: subscribed yes/no)
 - Features cover customer details (age, job, marital status, education, loans), call details (contact type, month, day, number of contacts), previous campaign history and economic indicators (employment variation rate, consumer price index, consumer confidence, Euribor 3-month rate, number of employees)
 - Only about 11% of customers subscribe, so the data is imbalanced
+- Dataset: Portuguese Bank Marketing Dataset
+- Records analyzed: 41,000+
+- Problem Type: Binary Classification
+- Target Variable: Subscription to a term deposit (Yes/No)
 
-The dataset is not included in this repository. Download it from the project link given in the problem statement.
+The dataset contains customer, contact, campaign and previous marketing information
+
 
 ## 3. Approach
 
@@ -37,6 +43,78 @@ The dataset is not included in this repository. Download it from the project lin
 | Models (Task 2) | Baseline, Logistic Regression, Decision Tree, KNN, Random Forest, Histogram Gradient Boosting, XGBoost |
 | Selection | Repeated stratified 5-fold cross-validation with **PR-AUC** as the main metric (better than accuracy on imbalanced data), then tuning of the top 3 models |
 | Final model | Random Forest, probability-calibrated (isotonic), with a decision threshold of 0.24 chosen on out-of-fold predictions |
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming |
+| Pandas | Data manipulation |
+| NumPy | Numerical operations |
+| SciPy | Statistical analysis |
+| Scikit-learn | Machine Learning |
+| XGBoost | Model development |
+| Streamlit | Web application |
+| Matplotlib / Seaborn | Data visualization |
+
+## 🧹 Data Cleaning and Preprocessing
+
+The following preprocessing activities were performed:
+
+- Checked and handled duplicate records.
+- Identified unknown values.
+- Examined and handled outliers.
+- Prepared customer and campaign features.
+- Prepared data for machine learning.
+
+## 📈 Exploratory Data Analysis (EDA)
+
+Analyzed customer and campaign characteristics to understand subscription patterns.
+
+Key findings:
+
+- Overall subscription conversion rate: 11%.
+- Mobile contact conversion: 14.7%.
+- Landline contact conversion: 5.4%.
+- Previous campaign success: 66%.
+- New contacts: 8.8%.
+
+Statistical analysis using Chi-square tests helped identify important conversion drivers.
+
+## 🤖 Model Building
+
+A Random Forest classification model was developed to predict customer term deposit subscriptions.
+
+Model development included:
+
+- Feature preparation.
+- Training and testing.
+- Model evaluation.
+- Excluding call duration to prevent data leakage.
+
+## 📊 Model Evaluation
+
+| Metric | Result |
+|---|---:|
+| Model | Random Forest |
+| ROC-AUC | 0.82 |
+| Top 10% customer capture | 47% |
+| Lift | 4.7x |
+
+The model helped identify a smaller group of customers with a higher likelihood of subscribing.
+
+## ✅ Results and Conclusion
+
+The project demonstrated how machine learning can support bank marketing campaigns.
+
+Key outcomes:
+
+- Analyzed 41,000+ marketing records.
+- Identified customer conversion patterns.
+- Achieved 0.82 ROC-AUC.
+- Captured 47% of subscribers within the top 10% customer segment.
+
+This approach can help banks prioritize potential customers and improve campaign efficiency.
 
 ## 4. Results (held-out test set, used once)
 
@@ -52,12 +130,36 @@ The dataset is not included in this repository. Download it from the project lin
 - Cross-validation and test scores are close, so the result is a believable estimate.
 - Bootstrap 95% confidence intervals are reported in the notebook.
 
-### Robustness checks
-- **Leakage demonstration:** adding `duration` raises ROC-AUC from 0.817 to 0.951, which is why it must stay out of a realistic model.
-- **Time-ordered check:** training on earlier calls and testing on later calls gives ROC-AUC of about 0.72. Random-split scores are therefore somewhat optimistic for future campaigns, and the model should be monitored and re-trained on new data in production.
+## 💻 How to Run the Project
 
-## 5. Key findings and marketing suggestions (Task 3)
+### 1. Clone the repository
 
-These are associations in historical data, not guaranteed effects.
+```bash
+git clone https://github.com/gbhanu18/portuguese-bank-term-deposit-prediction.git
+```
 
-1. **Rank customers instead of calling everyone.** Score each customer with the model and call the highest
+### 2. Navigate to the project folder
+
+```bash
+cd portuguese-bank-term-deposit-prediction
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Streamlit application
+
+```bash
+streamlit run app.py
+```
+
+### 5. Open the application
+
+The application will open in your browser. If it does not open automatically, visit:
+
+```text
+http://localhost:8501
+```
